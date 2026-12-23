@@ -1,0 +1,148 @@
+{
+  "days": 5,
+  "periods": 6,
+  "rooms": {
+    "Lecture": ["R-201", "R-202"],
+    "Lab": ["Lab 01"]
+  },
+  "courses": [
+    {
+      "group": "CSE 5A",
+      "title": "Machine Learning",
+      "teacher": "N. Rao",
+      "sessions": 4,
+      "preference": "Early",
+      "kind": "Lecture"
+    },
+    {
+      "group": "CSE 5A",
+      "title": "Data Networks",
+      "teacher": "A. Khan",
+      "sessions": 4,
+      "preference": "Any",
+      "kind": "Lecture"
+    },
+    {
+      "group": "CSE 5A",
+      "title": "Algorithms",
+      "teacher": "S. Iyer",
+      "sessions": 4,
+      "preference": "Early",
+      "kind": "Lecture"
+    },
+    {
+      "group": "CSE 5A",
+      "title": "Databases",
+      "teacher": "M. Das",
+      "sessions": 4,
+      "preference": "Any",
+      "kind": "Lecture"
+    },
+    {
+      "group": "CSE 5A",
+      "title": "Statistics",
+      "teacher": "R. Shah",
+      "sessions": 3,
+      "preference": "Any",
+      "kind": "Lecture"
+    },
+    {
+      "group": "CSE 5A",
+      "title": "AI Ethics",
+      "teacher": "Z. Ali",
+      "sessions": 2,
+      "preference": "Late",
+      "kind": "Lecture"
+    },
+    {
+      "group": "CSE 5A",
+      "title": "ML Lab",
+      "teacher": "N. Rao",
+      "sessions": 1,
+      "preference": "Late",
+      "kind": "Lab"
+    },
+    {
+      "group": "CSE 5A",
+      "title": "DBMS Lab",
+      "teacher": "M. Das",
+      "sessions": 1,
+      "preference": "Late",
+      "kind": "Lab"
+    },
+    {
+      "group": "CSE 5B",
+      "title": "Machine Learning",
+      "teacher": "N. Rao",
+      "sessions": 4,
+      "preference": "Early",
+      "kind": "Lecture"
+    },
+    {
+      "group": "CSE 5B",
+      "title": "Data Networks",
+      "teacher": "A. Khan",
+      "sessions": 4,
+      "preference": "Any",
+      "kind": "Lecture"
+    },
+    {
+      "group": "CSE 5B",
+      "title": "Algorithms",
+      "teacher": "S. Iyer",
+      "sessions": 4,
+      "preference": "Early",
+      "kind": "Lecture"
+    },
+    {
+      "group": "CSE 5B",
+      "title": "Databases",
+      "teacher": "M. Das",
+      "sessions": 4,
+      "preference": "Any",
+      "kind": "Lecture"
+    },
+    {
+      "group": "CSE 5B",
+      "title": "Statistics",
+      "teacher": "R. Shah",
+      "sessions": 3,
+      "preference": "Any",
+      "kind": "Lecture"
+    },
+    {
+      "group": "CSE 5B",
+      "title": "AI Ethics",
+      "teacher": "Z. Ali",
+      "sessions": 2,
+      "preference": "Late",
+      "kind": "Lecture"
+    },
+    {
+      "group": "CSE 5B",
+      "title": "ML Lab",
+      "teacher": "N. Rao",
+      "sessions": 1,
+      "preference": "Late",
+      "kind": "Lab"
+    },
+    {
+      "group": "CSE 5B",
+      "title": "DBMS Lab",
+      "teacher": "M. Das",
+      "sessions": 1,
+      "preference": "Late",
+      "kind": "Lab"
+    }
+  ],
+  "blocked": [
+    {
+      "teacher": "N. Rao",
+      "slot": 0
+    },
+    {
+      "teacher": "N. Rao",
+      "slot": 1
+    }
+  ]
+}

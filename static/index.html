@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Slotwise · Academic timetable generator</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <script defer src="/static/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <div class="brand">
+          <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+            <rect width="34" height="34" rx="10" fill="#275e52" />
+            <path fill="#dafa9c" d="M7 8h12v8H7zM15 18h12v8H15z" />
+            <path fill="white" d="M21 8h6v8h-6zM7 18h6v8H7z" /></svg
+          >Slotwise
+        </div>
+        <nav aria-label="Workspace">
+          <button data-page="week" class="active" data-icon="calendar">
+            Timetable
+          </button>
+          <button data-page="setup" data-icon="settings">Planner setup</button>
+          <button data-page="report" data-icon="chart">Solver report</button>
+        </nav>
+        <button id="export" data-icon="download" disabled>Export CSV</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="heading">
+        <div>
+          <h1 id="heading">Weekly timetable</h1>
+          <div id="status" role="status">Preparing your workspace…</div>
+        </div>
+        <div class="tools">
+          <select id="method" aria-label="Solver method">
+            <option value="hybrid">Hybrid · all 5 methods</option>
+            <option value="csp">Constraint satisfaction</option>
+            <option value="genetic">Genetic algorithm</option>
+            <option value="anneal">Simulated annealing</option>
+            <option value="learn">Reinforcement learning</option>
+            <option value="exact">OR-Tools CP-SAT</option>
+          </select>
+          <button class="primary" id="generate" data-icon="play">
+            Generate timetable
+          </button>
+        </div>
+      </div>
+      <div hidden id="error" role="alert"></div>
+      <div hidden id="notice"></div>
+      <section id="week">
+        <div id="empty" class="panel empty">
+          Generate a timetable to see your week.
+        </div>
+        <div id="board" class="panel" hidden>
+          <div class="toolbar">
+            <div class="segments" aria-label="View schedule by">
+              <button class="active" data-view="group">Classes</button>
+              <button data-view="teacher">Teachers</button>
+              <button data-view="room">Rooms</button>
+            </div>
+            <select
+              id="resource"
+              aria-label="Choose class, teacher or room"
+            ></select>
+            <div id="summary"></div>
+          </div>
+          <div class="scroller" id="grid"></div>
+        </div>
+      </section>
+      <section id="setup" hidden>
+        <div class="panel section">
+          <div class="row">
+            <h2>Teaching week</h2>
+            <div class="tools">
+              <button id="reset">Clear setup</button
+              ><button id="sample">Restore example</button>
+            </div>
+          </div>
+          <div class="fields">
+            <label>Days per week<select id="days"></select></label>
+            <label>Periods per day<select id="periods"></select></label>
+            <label
+              >Lecture rooms<input id="lecture" placeholder="R-201, R-202"
+            /></label>
+            <label
+              >Lab rooms<input id="lab" placeholder="Lab 01, Lab 02"
+            /></label>
+          </div>
+          <p>
+            Separate room names with commas. Labs use two consecutive periods in
+            the same room. Each course meets at most once a day.
+          </p>
+          <label class="check"
+            ><input type="checkbox" id="stable" /> Prefer the previous
+            timetable’s times when regenerating this week</label
+          >
+        </div>
+        <div class="panel section">
+          <div class="row">
+            <h2>Courses</h2>
+            <button id="add" data-icon="plus">Add course</button>
+          </div>
+          <p>
+            Each row pairs a class with a teacher. Use the same teacher name
+            across classes to avoid clashes. Early and late refer to the first
+            and second halves of the day.
+          </p>
+          <div class="scroller">
+            <table class="courses">
+              <thead>
+                <tr>
+                  <th>Class</th>
+                  <th>Subject</th>
+                  <th>Teacher</th>
+                  <th>Type</th>
+                  <th>Sessions/week</th>
+                  <th>Preference</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="courses"></tbody>
+            </table>
+          </div>
+          <button id="append" data-icon="plus">Add course</button>
+        </div>
+        <div class="panel section" id="availability">
+          <div class="row">
+            <h2>Teacher availability</h2>
+            <select id="person" aria-label="Choose teacher"></select>
+          </div>
+          <p>
+            Select periods to mark a teacher unavailable. Select them again to
+            reopen those times.
+          </p>
+          <div class="scroller" id="blocks"></div>
+        </div>
+      </section>
+      <section id="report" hidden></section>
+      <footer>
+        Slotwise <span>·</span> Academic timetable planner
+        <span id="saved"></span>
+      </footer>
+    </main>
+  </body>
+</html>
