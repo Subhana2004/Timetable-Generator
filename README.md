@@ -1,5 +1,7 @@
 # Slotwise · Timetable Generator
 
+**[Open Slotwise on Vercel](https://slotwise-timetable.vercel.app/)**
+
 Plan a teaching week for multiple classes with shared teachers and rooms. Slotwise assigns every requested meeting, checks the result for conflicts and displays the week by class, teacher or room. If a run fails, the last successful timetable stays available.
 
 ![Example of a generated week for CSE 5A](docs/timetable.png)
@@ -33,7 +35,7 @@ Open [localhost:5000](http://127.0.0.1:5000). Keep the terminal running. The Fla
 3. Click **Generate timetable**. Check the unavailable period in the teacher view. The solver prioritises existing meeting times while respecting the new block.
 4. Open **Solver report** to see how the penalty changed. **Export CSV** saves the entire last successful schedule, including all classes and room assignments.
 
-To start your own week, use **Clear setup**. Your draft and most recent result are stored in this browser's local storage. Clearing the browser's site data removes them. The example contains fictional data.
+To start your own week, use **Clear setup**. Your draft and most recent result are stored in this browser's local storage. The hosted app sends timetable inputs to the Vercel server for each solve. Run locally if those inputs need to stay on your device. Clearing the browser's site data removes them. The example contains fictional data.
 
 ## Five methods
 
